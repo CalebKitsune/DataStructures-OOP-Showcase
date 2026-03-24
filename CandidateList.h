@@ -47,6 +47,8 @@ class CandidateList{
         }
     }
     CandidateList& operator= (const CandidateList& c){
+        //clear list 
+        this->destroyList();
         //copy paste above
         Node* temp = c.first; 
         //temp always points at next node to copy 

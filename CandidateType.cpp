@@ -1,6 +1,9 @@
 #include "CandidateType.h"
 
 void CandidateType::updateVotesByCampus(const int& campusId, const int& numVotes){
+    if(campusId >= NUM_OF_CAMPUSES){
+        std::cout << "Invalid input for campus ID" << std::endl;
+    }
     CampusVotes[campusId] += numVotes;
     TotalVotes += numVotes;
 }
@@ -8,6 +11,10 @@ void CandidateType::updateVotesByCampus(const int& campusId, const int& numVotes
 int CandidateType::getTotalVotes() const{ return TotalVotes;}
 
 int CandidateType::getVotesByCampus(const int& campusId) const{
+    if(campusId >= NUM_OF_CAMPUSES){
+        std::cout << "Invalid input for campus ID" << std::endl; 
+        return 0;
+    }
     return CampusVotes[campusId];
 }
 

@@ -18,7 +18,7 @@ void CandidateList::destroyList(){
         count--;
         numDel++;
         temp_ptr = first->next;
-        free(first);
+        delete first;
         first = temp_ptr;
         /*LOGIC ALSO WORKS FOR LAST CASE WHERE 
         FIRST == LAST, 
